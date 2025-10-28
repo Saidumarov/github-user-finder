@@ -24,7 +24,13 @@ import { languageColors } from "../constants/colors";
 const RepoList = () => {
   const { repos, userData, loadMoreRepos, hasMore, loadingMore } = useGithub();
   const [tabValue, setTabValue] = useState(0);
-  const lastRepoRef = useInfiniteScroll(loadMoreRepos, hasMore, loadingMore);
+
+  const shouldLoadMore = tabValue === 0;
+  const lastRepoRef = useInfiniteScroll(
+    loadMoreRepos,
+    hasMore && shouldLoadMore,
+    loadingMore
+  );
 
   if (!userData) return null;
 
@@ -54,7 +60,7 @@ const RepoList = () => {
             <>
               <List sx={{ bgcolor: "background.paper", borderRadius: 2 }}>
                 {repos?.map((repo, index) => (
-                  <Fragment key={index}>
+                  <Fragment key={repo?.id}>
                     <ListItem
                       ref={index === repos?.length - 1 ? lastRepoRef : null}
                       alignItems="flex-start"
@@ -141,7 +147,9 @@ const RepoList = () => {
                                 color="text.secondary"
                               >
                                 Updated{" "}
-                                {new Date(repo?.updated_at).toLocaleDateString()}
+                                {new Date(
+                                  repo?.updated_at
+                                ).toLocaleDateString()}
                               </Typography>
                             </Box>
                           </Box>

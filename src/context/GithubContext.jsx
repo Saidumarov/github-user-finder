@@ -18,7 +18,6 @@ const GithubProvider = ({ children }) => {
 
     const normalizedUsername = username.toLowerCase().trim();
 
-    // Agar aynan o'sha user allaqachon yuklangan bo'lsa, qayta yuklama
     if (userData && userData.login.toLowerCase() === normalizedUsername) {
       return;
     }
@@ -33,9 +32,8 @@ const GithubProvider = ({ children }) => {
     if (cached) {
       try {
         const { data, timestamp } = JSON.parse(cached);
-        // Cache for 10 minutes
         if (Date.now() - timestamp < 600000) {
-          console.log("📦 Loading from cache:", normalizedUsername);
+          console.log("Loading from cache:", normalizedUsername);
           setUserData(data);
           lastFetchedUser.current = normalizedUsername;
           await fetchRepos(data.login, 1, true);
@@ -48,7 +46,7 @@ const GithubProvider = ({ children }) => {
     }
 
     try {
-      console.log("🌐 Fetching from API:", normalizedUsername);
+      console.log("Fetching from API:", normalizedUsername);
       const response = await getUserData(username);
       const data = response.data;
       setUserData(data);
